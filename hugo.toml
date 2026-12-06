@@ -1,0 +1,35 @@
+toml
+baseURL = "https://ВАШ_ЛОГИН.github.io/ВАШ_РЕПОЗИТОРИЙ/"
+languageCode = "ru-ru"
+title = "Информационно-аналитический портал"
+theme = "PaperMod"
+
+[params]
+  defaultTheme = "auto" # Автопереключение светлой и темной темы
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+
+  [params.homeInfoParams]
+    Title = "Аналитика и обзоры"
+    Content = "Автоматически обновляемая лента материалов, исследований и сводок."
+
+# Верхнее меню сайта
+[[menu.main]]
+  identifier = "tags"
+  name = "Рубрики (Теги)"
+  url = "/tags/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "archives"
+  name = "Архив"
+  url = "/archives/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "search"
+  name = "Поиск"
+  url = "/search/"
+  weight = 30
