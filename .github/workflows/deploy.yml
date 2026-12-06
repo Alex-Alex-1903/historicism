@@ -1,0 +1,50 @@
+yaml
+name: Build and Deploy Site
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Автозапуск каждый час
+  workflow_dispatch:   # Кнопка ручного запуска в интерфейсе GitHub
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачивание репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка темы PaperMod
+        run: |
+          git clone --depth 1 https://github.com themes/PaperMod
+
+      - name: Выгрузка постов из ВК
+        env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+          VK_DOMAIN: ${{ secrets.VK_DOMAIN }}
+        run: |
+          python3 vk_parser.py
+
+      - name: Установка Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Сборка сайта
+        run: hugo --minify
+
+      - name: Публикация на GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Деплой
+        id: deployment
+        uses: actions/deploy-pages@v4
